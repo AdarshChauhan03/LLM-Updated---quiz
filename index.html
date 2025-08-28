@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Challenge: Master LLMs & Future Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="neural-background">
+        <div class="neural-network">
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+        </div>
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content glass-morphism">
+                <div class="ai-brain-icon">🧠</div>
+                <h1 class="welcome-title glow-text">AI Quiz Challenge</h1>
+                <h2 class="welcome-subtitle">Master Large Language Models</h2>
+                <div class="welcome-description">
+                    <p>Journey through 4 AI-powered rounds and discover the future of technology!</p>
+                    <div class="game-features">
+                        <div class="feature neon-card">
+                            <div class="feature-icon">🤖</div>
+                            <div class="feature-content">
+                                <h4>AI Basics</h4>
+                                <span>Learn fundamentals</span>
+                            </div>
+                        </div>
+                        <div class="feature neon-card">
+                            <div class="feature-icon">💼</div>
+                            <div class="feature-content">
+                                <h4>Workplace Impact</h4>
+                                <span>Boost productivity</span>
+                            </div>
+                        </div>
+                        <div class="feature neon-card">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-content">
+                                <h4>Shocking Facts</h4>
+                                <span>Mind-blowing stats</span>
+                            </div>
+                        </div>
+                        <div class="feature neon-card">
+                            <div class="feature-icon">🚀</div>
+                            <div class="feature-content">
+                                <h4>Future Trends</h4>
+                                <span>What's coming next</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Session History Display -->
+                <div id="session-history" class="session-history hidden">
+                    <h3>🏆 Your Session Progress</h3>
+                    <div id="attempts-summary" class="attempts-summary"></div>
+                </div>
+
+                <button class="btn btn--primary btn--lg cyber-button" id="start-quiz-btn">
+                    <span>Launch AI Challenge</span>
+                    <div class="cyber-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header glass-morphism">
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                        <span class="progress-text" id="progress-text">Round 1 of 4</span>
+                    </div>
+                    <div class="timer-section">
+                        <div class="timer-circle" id="timer-circle">
+                            <div class="timer-inner">
+                                <span id="timer-value">30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="score-display neon-card">
+                    <div class="score-icon">⭐</div>
+                    <div class="score-info">
+                        <span class="score-label">Score</span>
+                        <span class="score-value" id="score-value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-content glass-morphism">
+                <div class="round-indicator cyber-badge" id="round-indicator">Round 1: AI Basics</div>
+                <div class="question-container">
+                    <h3 class="question-text" id="question-text">Loading question...</h3>
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be dynamically inserted -->
+                    </div>
+                </div>
+                
+                <div class="question-feedback hidden" id="question-feedback">
+                    <div class="feedback-content">
+                        <div class="feedback-icon" id="feedback-icon">🎉</div>
+                        <div class="feedback-text" id="feedback-text">Excellent!</div>
+                        <div class="feedback-explanation" id="feedback-explanation">Great job!</div>
+                        <div class="fun-fact" id="fun-fact"></div>
+                    </div>
+                    <button class="btn btn--primary cyber-button" id="continue-btn">
+                        <span>Continue Journey</span>
+                        <div class="cyber-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Did You Know Screen -->
+        <div id="fact-screen" class="screen">
+            <div class="fact-content glass-morphism">
+                <div class="fact-icon" id="fact-icon">💡</div>
+                <h2 class="fact-title glow-text">Did You Know?</h2>
+                <div class="fact-text" id="fact-text">Amazing AI fact goes here...</div>
+                <button class="btn btn--primary btn--lg cyber-button" id="next-round-btn">
+                    <span>Continue to Next Round</span>
+                    <div class="cyber-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Enhanced Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content glass-morphism">
+                <div class="celebration-effect">
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                </div>
+                <h1 class="results-title glow-text">Mission Complete! 🎉</h1>
+                
+                <div class="final-score-section">
+                    <div class="score-circle">
+                        <div class="score-inner">
+                            <span class="score-number" id="final-score">0</span>
+                            <span class="score-total">/ 200</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievement-badge cyber-badge" id="achievement-badge">
+                    <div class="badge-glow"></div>
+                    <div class="badge-content">
+                        <div class="badge-title" id="badge-title">AI Expert</div>
+                        <div class="badge-message" id="badge-message">You're ready for the AI future!</div>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Analytics Section -->
+                <div class="analytics-dashboard">
+                    <h3 class="section-title">📊 Detailed Performance Analytics</h3>
+                    
+                    <!-- Performance Overview -->
+                    <div class="performance-overview">
+                        <div class="performance-grid" id="performance-grid">
+                            <!-- Performance stats will be inserted here -->
+                        </div>
+                        
+                        <!-- Performance Charts -->
+                        <div class="charts-section">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="performance-chart"></canvas>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 200px;">
+                                <canvas id="round-breakdown-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Question Analysis -->
+                    <div class="question-analysis">
+                        <h4>🔍 Question-by-Question Analysis</h4>
+                        <div id="detailed-analysis" class="analysis-grid">
+                            <!-- Detailed analysis will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Time Analysis -->
+                    <div class="time-analysis">
+                        <h4>⏱️ Time Performance</h4>
+                        <div id="time-stats" class="time-stats-grid">
+                            <!-- Time statistics will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Session Comparison -->
+                    <div id="session-comparison" class="session-comparison hidden">
+                        <h4>📈 Session Progress Comparison</h4>
+                        <div class="comparison-chart-container" style="position: relative; height: 250px;">
+                            <canvas id="session-comparison-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save & Export Options -->
+                <div class="save-export-section">
+                    <h3 class="section-title">💾 Save & Export Your Results</h3>
+                    <div class="export-options">
+                        <button class="btn btn--primary cyber-button" id="download-pdf-btn">
+                            <span>📄 Download PDF Report</span>
+                            <div class="cyber-glow"></div>
+                        </button>
+                        <button class="btn btn--secondary cyber-button" id="copy-results-btn">
+                            <span>📋 Copy to Clipboard</span>
+                            <div class="cyber-glow"></div>
+                        </button>
+                        <button class="btn btn--secondary cyber-button" id="download-json-btn">
+                            <span>💻 Export JSON Data</span>
+                            <div class="cyber-glow"></div>
+                        </button>
+                        <button class="btn btn--secondary cyber-button" id="download-csv-btn">
+                            <span>📊 Download CSV</span>
+                            <div class="cyber-glow"></div>
+                        </button>
+                        <button class="btn btn--secondary cyber-button" id="email-results-btn">
+                            <span>📧 Email Results</span>
+                            <div class="cyber-glow"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Learning Recommendations -->
+                <div class="learning-section">
+                    <h3 class="learning-title">🚀 Your AI Journey Continues</h3>
+                    <div class="recommendations-grid" id="recommendations-grid">
+                        <!-- Recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="results-actions">
+                    <button class="btn btn--primary btn--lg cyber-button" id="play-again-btn">
+                        <span>Play Again</span>
+                        <div class="cyber-glow"></div>
+                    </button>
+                    <button class="btn btn--outline btn--lg cyber-button" id="share-social-btn">
+                        <span>Share on Social</span>
+                        <div class="cyber-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Report Modal (Hidden by default) -->
+        <div id="report-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Professional AI Assessment Report</h2>
+                    <button class="modal-close" id="close-report-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="printable-report" class="printable-report">
+                        <!-- Report content will be generated here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn--secondary" id="print-report-btn">Print Report</button>
+                    <button class="btn btn--primary" id="download-report-btn">Download HTML</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
